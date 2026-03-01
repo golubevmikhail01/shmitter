@@ -15,11 +15,15 @@ function App() {
     })
 
     const changeAvatar = url => setUser({...user, avatar: url || user.avatar});
+    const changeName = name => setUser({...user, name: name || user.name});
+    const changeStats = (callback) => {
+        setStats(prev => callback(prev));
+    };
 
     return (
         <div className={'app'}>
             <ShmitterContext value={{
-                user, stats, changeAvatar
+                user, stats, changeAvatar, changeName, changeStats
             }}>
                 <Navigation/>
                 <Body/>

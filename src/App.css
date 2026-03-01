@@ -33,6 +33,9 @@
     justify-content: center;
 }
 
+.stats div {
+    user-select: none;
+}
 
 .sidebar .stats {
     text-transform: lowercase;
