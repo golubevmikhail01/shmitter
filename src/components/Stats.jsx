@@ -1,61 +1,36 @@
 import Avatar from "./Avatar.jsx";
-import {useContext} from "react";
-import {ShmitterContext} from "../utils/context.js";
+import {useDispatch, useSelector} from "react-redux";
+import {changeStats} from "../actions/statsActions.js";
 
 const Stats = () => {
-    const {user, stats, changeName, changeStats} = useContext(ShmitterContext);
-
-    const increment = (field) => {
-        changeStats((prev) => ({
-            ...prev,
-            [field]: prev[field] + 1,
-        }));
-    };
-
-    const decrement = (field) => {
-        changeStats((prev) => ({
-            ...prev,
-            [field]: prev[field] > 0 ? prev[field] - 1 : 0,
-        }));
-    };
+    const {name} = useSelector(state => state.user);
+    const {followers, following} = useSelector(state => state.stats);
+    const dispatch = useDispatch();
 
     return (
         <div className={'user-stats'}>
             <div>
                 <Avatar/>
-                <div className={'user-name'}
-                     onContextMenu={(e) => {
-                         const name = prompt('Enter new name').trim();
-                         e.preventDefault()
-                         changeName(name);
-                     }}>
-                    {user.name}
-                </div>
+                {name}
             </div>
             <div className={'stats'}>
                 <div
-                    onClick={() => increment('followers')}
+                    onClick={() => dispatch(changeStats('followers', 1))}
                     onContextMenu={(e) => {
-                        e.preventDefault()
-                        decrement('followers')
+                        e.preventDefault();
+                        dispatch(changeStats('followers', -1));
                     }}
-                    style={{cursor: "pointer"}}
-                >
-                    Followers: {stats.followers}
-                </div>
+                >Followers: {followers}</div>
                 <div
-                    onClick={() => increment('following')}
+                    onClick={() => dispatch(changeStats('following', 1))}
                     onContextMenu={(e) => {
-                        e.preventDefault()
-                        decrement('following')
+                        e.preventDefault();
+                        dispatch(changeStats('following', -1));
                     }}
-                    style={{cursor: "pointer"}}
-                >
-                    Following: {stats.following}
-                </div>
+                >Following: {following}</div>
             </div>
         </div>
-    );
-};
+    )
+}
 
 export default Stats;
