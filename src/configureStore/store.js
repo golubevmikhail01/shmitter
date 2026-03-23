@@ -1,5 +1,5 @@
-import {legacy_createStore as createStore} from "redux"
-import {rootReducer} from "../reducer/rootReducer.js";
+import {createStore} from "redux"
+import {shmitterReducer} from "../reducer/shmitterReducer.js";
 
 const initialState = {
     user: {
@@ -12,4 +12,4 @@ const initialState = {
     }
 }
 
-export const store = createStore(rootReducer, initialState)
+export const store = createStore(shmitterReducer, initialState)
