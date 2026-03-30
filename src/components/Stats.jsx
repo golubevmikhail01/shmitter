@@ -1,6 +1,6 @@
 import Avatar from "./Avatar.jsx";
 import {useDispatch, useSelector} from "react-redux";
-import {changeStats} from "../actions/statsActions.js";
+import {changeStats} from "../features/stats/statsSlice.js";
 
 const Stats = () => {
     const {name} = useSelector(state => state.user);
@@ -15,7 +15,7 @@ const Stats = () => {
             </div>
             <div className={'stats'}>
                 <div
-                    onClick={() => dispatch(changeStats('followers', 1))}
+                    onClick={() => dispatch(changeStats('followers',1))}
                     onContextMenu={(e) => {
                         e.preventDefault();
                         dispatch(changeStats('followers', -1));
